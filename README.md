@@ -73,3 +73,14 @@ Chromium sandboxing stays enabled. On systems that restrict unprivileged user na
 ## License and credits
 
 Host and controller source: MIT, SteamDeckConsoleAPPS contributors. Twitch and its service interface, content and trademarks belong to their respective owners. This independent project is not affiliated with Twitch or Amazon.
+
+<!-- screenshots:start -->
+
+## Screenshots
+
+<table>
+<tr><td width="50%"><img src="docs/screenshots/twitch-tv-guest-home.png" alt="Original Twitch TV guest home and live catalog; stream playback is not demonstrated." width="480" /><br />Original Twitch TV guest home and live catalog; stream playback is not demonstrated.</td><td width="50%"><img src="docs/screenshots/twitch-tv-consent.png" alt="Original Twitch cookie and advertising choices." width="480" /><br />Original Twitch cookie and advertising choices.</td></tr>
+</table>
+
+<!-- screenshots:end -->
+

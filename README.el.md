@@ -73,3 +73,14 @@ npm test
 ## Άδεια και αναφορές
 
 Ο κώδικας της εφαρμογής και του χειριστηρίου διατίθεται με MIT από τους συντελεστές SteamDeckConsoleAPPS. Η διεπαφή, το περιεχόμενο και τα εμπορικά σήματα του Twitch ανήκουν στους αντίστοιχους δικαιούχους. Το ανεξάρτητο αυτό έργο δεν συνδέεται επίσημα με το Twitch ή την Amazon.
+
+<!-- screenshots:start -->
+
+## Εικόνες εφαρμογής
+
+<table>
+<tr><td width="50%"><img src="docs/screenshots/twitch-tv-guest-home.png" alt="Η αυθεντική αρχική επισκέπτη και ο live κατάλογος του Twitch TV· δεν τεκμηριώνει αναπαραγωγή stream." width="480" /><br />Η αυθεντική αρχική επισκέπτη και ο live κατάλογος του Twitch TV· δεν τεκμηριώνει αναπαραγωγή stream.</td><td width="50%"><img src="docs/screenshots/twitch-tv-consent.png" alt="Οι αυθεντικές επιλογές cookies και διαφημίσεων του Twitch." width="480" /><br />Οι αυθεντικές επιλογές cookies και διαφημίσεων του Twitch.</td></tr>
+</table>
+
+<!-- screenshots:end -->
+
