@@ -1,86 +1,61 @@
 # Twitch TV for Linux
 
-A small, independent Linux host for the original Twitch TV interface, with fullscreen viewing and controller-friendly navigation. The interface loads from the service, so its design and catalog can update remotely.
+The original Twitch television interface in a Linux host with fullscreen and controller-friendly navigation.
 
-![Original Twitch TV home running in the Linux test host](assets/screenshots/home.png)
+**Working preview.** The original guest TV Home and live catalogue render in the Linux host. The gallery documents these screens; packaged stream playback, account pairing and controller behavior need further device testing.
 
-**Preview status:** the original TV interface has been observed in a sandboxed Linux test host. The guest TV home and live catalog rendered after rejecting optional cookies. Account sign-in, stream playback and physical Steam Deck operation still need end-to-end testing.
+[Ελληνικά](README.el.md) · [All apps](https://github.com/SteamDeckConsoleAPPS) · [Releases](https://github.com/SteamDeckConsoleAPPS/Twitch-TV-Linux/releases)
 
-[Ελληνικά](README.el.md) · [Research and verification](docs/research.md)
+<!-- release-status:start -->
+**AppImage:** [Download 0.1.0-preview.1](https://github.com/SteamDeckConsoleAPPS/Twitch-TV-Linux/releases/tag/v0.1.0-preview.1) for Linux x86_64. The release includes the image, build information and SHA-256 checksums. Package checks passed; physical Steam Deck playback remains a separate test.
+<!-- release-status:end -->
 
 ## Features
 
-- Original remote TV interface and service menus.
-- Private application profile that keeps its own sign-in state.
-- Keyboard, mouse and standard controller input.
-- A consistent 1280×720 TV layout, fitted inside desktop or fullscreen windows.
-- Automatic fullscreen entry when launched from Steam Gaming Mode.
-- Sandboxed renderer, isolated preload and restricted service origins.
-
-## Run from source
-
-Requires Linux, Node.js 22.12 or newer, npm and the desktop libraries required by Electron 44.8.0.
-
-```bash
-git clone https://github.com/SteamDeckConsoleAPPS/Twitch-TV-Linux.git
-cd Twitch-TV-Linux
-npm ci
-npm start
-```
-
-```bash
-npm start -- --fullscreen
-npm run check
-npm test
-```
-
-`check` reads only the public application files; it opens no window and creates no account profile. This repository currently provides source code. There is no AppImage release yet.
-
-## Controls
-
-| Input | Host mapping |
-| --- | --- |
-| D-pad / left stick | Arrow keys |
-| A | Enter / select |
-| B | Escape / back |
-| F11 | Toggle fullscreen |
-| F5 | Reload the TV interface |
-
-Release the controller buttons and stick after startup or focus changes. The input layer pauses when the window loses focus. If a service already handles the controller directly, use `npm start -- --native-input` to disable the host translator. Individual service actions still need testing on real hardware.
-
-## Accounts and playback
-
-Sign in through the original service interface. Twitch handles authentication and access to content. The host ships no account session, application bootstrap credential, TV certification file or content key. User data is stored privately under `${XDG_CONFIG_HOME:-~/.config}/twitch-tv-linux`.
-
-The Twitch host uses its real Linux/Electron User-Agent and the public TV entry identified from the original application launcher. No manufacturer bridge is injected.
-
-Playback resolution, DRM support and service availability are not established by a successful UI load. The pinned stock Electron runtime includes no custom Widevine provisioning code in this project.
-
-## Startup troubleshooting
-
-Chromium sandboxing stays enabled. On systems that restrict unprivileged user namespaces, Electron may require an administrator-configured sandbox helper or a distribution policy change. The launcher never retries with `--no-sandbox`. Keep any manually configured `CHROME_DEVEL_SANDBOX` helper appropriate to the exact runtime you install.
-
-## Roadmap
-
-- [x] Identify the original TV entry and document its platform boundary.
-- [x] Observe original TV UI rendering on Linux.
-- [x] Add an isolated source host and controller input tests.
-- [ ] Verify all menus and account pairing in the source host.
-- [ ] Verify one complete playback session and report codec/resolution limits.
-- [ ] Test Desktop and Gaming Mode on a physical Steam Deck.
-- [ ] Package a reproducible Linux release after those checks.
-
-## License and credits
-
-Host and controller source: MIT, SteamDeckConsoleAPPS contributors. Twitch and its service interface, content and trademarks belong to their respective owners. This independent project is not affiliated with Twitch or Amazon.
-
-<!-- screenshots:start -->
+- Original provider-served TV frontend and service menus.
+- Private application profile; no account or token is included.
+- Keyboard, mouse and standard-controller translation.
+- Proportional TV layout, F11 fullscreen and Steam Gaming Mode detection.
+- Renderer sandbox, context isolation and restricted external navigation.
 
 ## Screenshots
 
 <table>
-<tr><td width="50%"><img src="docs/screenshots/twitch-tv-guest-home.png" alt="Original Twitch TV guest home and live catalog; stream playback is not demonstrated." width="480" /><br />Original Twitch TV guest home and live catalog; stream playback is not demonstrated.</td><td width="50%"><img src="docs/screenshots/twitch-tv-consent.png" alt="Original Twitch cookie and advertising choices." width="480" /><br />Original Twitch cookie and advertising choices.</td></tr>
+<tr><td width="50%"><img src="docs/screenshots/twitch-tv-guest-home.png" alt="Original Twitch TV guest Home and live catalogue." width="480" /><br />Original Twitch TV guest Home and live catalogue.</td><td width="50%"><img src="docs/screenshots/twitch-tv-consent.png" alt="Original Twitch cookie and advertising choices." width="480" /><br />Original Twitch cookie and advertising choices.</td></tr>
 </table>
 
-<!-- screenshots:end -->
+## Try on Steam Deck / Linux
 
+When a verified AppImage asset is available, make it executable and open it once in Desktop Mode. Add it to Steam as a native Linux non-Steam game, **without Proton**. Use the provider's ordinary sign-in screens. First setup needs internet access; some playback runtimes request one restart.
+
+If FUSE is unavailable, `--appimage-extract-and-run` is the fallback for supporting AppImages. Keep sandboxing enabled. Each app, build and handheld needs its own physical-device test; a development-PC playback result is a separate milestone.
+
+## Controls
+
+D-pad / left stick → arrows · A → Enter · B → Back where supported · F11 → fullscreen. Physical-controller behavior remains app/build dependent.
+
+## Validation and limits
+
+Account pairing, stream quality, long viewing sessions and physical Steam Deck operation need repeatable coverage in the packaged candidate. A rendered catalogue alone does not establish playback. The host keeps its real Linux/Electron User-Agent and does not inject a manufacturer bridge.
+
+[Research and verification](docs/research.md)
+
+<details>
+<summary>Source development</summary>
+
+Use the runtime version pinned by this repository and Node.js 22.12+.
+
+```sh
+npm ci
+npm test
+npm run check
+npm start
+```
+
+`--fullscreen` requests fullscreen. `--native-input` disables the added controller translator. The source check opens no window or account session.
+
+</details>
+
+## License and credits
+
+Host and controller source: MIT, SteamDeckConsoleAPPS contributors. Twitch and its service interface, content and trademarks belong to their respective owners. This independent project is not affiliated with Twitch or Amazon.
