@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Twitch TV for Linux
+Comment=Original Twitch TV interface for Linux
+Exec=twitch-tv-linux
+Icon=twitch-tv-linux
+Categories=AudioVideo;Video;TV;
+Terminal=false
+StartupWMClass=twitch-tv-linux
